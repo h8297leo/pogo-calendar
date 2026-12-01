@@ -4,5 +4,6 @@
   { "version": "v1.1.1", "status": "archived", "date": "2026-11-26", "notes": "所有活動名稱與加成說明都翻成台灣中文（依官方繁中名稱）" },
   { "version": "v1.1.2", "status": "archived", "date": "2026-11-26", "notes": "寶可夢圖卡的形態名稱也改為中文" },
   { "version": "v1.1.3", "status": "archived", "date": "2026-12-01", "notes": "修正活動圖片與內容不符；主畫面捷徑自動開啟最新版" },
-  { "version": "v1.1.4", "status": "stable", "date": "2026-12-01", "notes": "活動「詳情」改開繁體中文翻譯版" }
+  { "version": "v1.1.4", "status": "archived", "date": "2026-12-01", "notes": "活動「詳情」改開繁體中文翻譯版" },
+  { "version": "v1.1.5", "status": "stable", "date": "2026-12-01", "notes": "賽季卡片顯示目前蛋池，寶可夢名稱用官方中文" }
 ]
