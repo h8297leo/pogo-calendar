@@ -10,5 +10,6 @@
   { "version": "v1.1.7", "status": "archived", "date": "2026-12-01", "notes": "GO Pass 與一般活動顯示主打寶可夢與道具（讀取 LeekDuck 活動頁）" },
   { "version": "v1.1.8", "status": "archived", "date": "2026-12-01", "notes": "道具清單排除寶可夢名稱；賽季不重複顯示蛋池" },
   { "version": "v1.1.9", "status": "archived", "date": "2026-12-01", "notes": "GO Pass 卡片顯示獎勵寶可夢與道具" },
-  { "version": "v1.1.10", "status": "stable", "date": "2026-12-01", "notes": "道具清單只留中文道具；GO Pass 等級加成移到加成區" }
+  { "version": "v1.1.10", "status": "archived", "date": "2026-12-01", "notes": "道具清單只留中文道具；GO Pass 等級加成移到加成區" },
+  { "version": "v1.1.11", "status": "stable", "date": "2026-12-01", "notes": "GO Pass 禮物與薰香相關加成也翻成中文" }
 ]
