@@ -23,6 +23,17 @@ const versions = JSON.parse(await readFile(join(ROOT, 'versions.json'), 'utf8'))
 const semver = (v) => v.replace(/^v/, '').split('.').map(Number);
 const cmp = (a, b) => { const x = semver(a), y = semver(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
 
+// 加入主畫面的捷徑會固定開在當初加入的版本（例如 /v1.1.0/）。
+// 在每個版本的 index.html 插入一小段程式：從主畫面（standalone）開啟、而且不是正式版時，自動跳到目前的正式版。
+// 只改部署輸出（_site），不動版本資料夾；正式版本身開啟時不會跳轉。
+const STANDALONE_REDIRECT = `<script>/* 主畫面捷徑自動開啟正式版 */(function(){var s=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(!s)return;fetch('../versions.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var t=v.find(function(x){return x.status==='stable'});if(t&&location.pathname.indexOf('/'+t.version+'/')<0)location.replace('../'+t.version+'/'+location.hash)}).catch(function(){})})();</script>`;
+async function injectStandaloneRedirect(file) {
+  if (!existsSync(file)) return;
+  const html = await readFile(file, 'utf8');
+  if (html.includes('主畫面捷徑自動開啟正式版')) return;
+  await writeFile(file, html.replace('</head>', `  ${STANDALONE_REDIRECT}\n</head>`));
+}
+
 const run = (cwd, script, extra = []) =>
   spawnSync(process.execPath, [script, ...extra], { cwd, stdio: 'inherit' }).status === 0;
 
@@ -42,6 +53,7 @@ for (const v of versions) {
     process.exit(1);
   }
   await cp(join(dir, 'site'), join(OUT, v.version), { recursive: true });
+  await injectStandaloneRedirect(join(OUT, v.version, 'index.html'));
   built.push(v);
 }
 
