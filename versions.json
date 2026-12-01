@@ -13,5 +13,6 @@
   { "version": "v1.1.10", "status": "archived", "date": "2026-12-01", "notes": "道具清單只留中文道具；GO Pass 等級加成移到加成區" },
   { "version": "v1.1.11", "status": "archived", "date": "2026-12-01", "notes": "GO Pass 禮物與薰香相關加成也翻成中文" },
   { "version": "v1.1.12", "status": "archived", "date": "2026-12-01", "notes": "通行證只顯示滿等獎勵；異色改用異色小圖" },
-  { "version": "v1.1.13", "status": "stable", "date": "2026-12-01", "notes": "通行證滿等獎勵跳過滿等後的星星沙子加碼等級" }
+  { "version": "v1.1.13", "status": "archived", "date": "2026-12-01", "notes": "通行證滿等獎勵跳過滿等後的星星沙子加碼等級" },
+  { "version": "v1.1.14", "status": "stable", "date": "2026-12-01", "notes": "異色列真正使用異色小圖（建置時逐一確認圖片存在）" }
 ]
